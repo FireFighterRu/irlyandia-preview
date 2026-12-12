@@ -2,7 +2,7 @@
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const { guides, news: initialNews, rules } = window.IRLY_CONTENT;
+  const { guides, news: initialNews, rules, discordInvite } = window.IRLY_CONTENT;
   const news = [...(window.IRLY_UPDATES || []),...initialNews].sort((a,b)=>b.date.localeCompare(a.date));
   const config = window.IRLY_CONFIG;
   const app = $('#main');
@@ -45,13 +45,19 @@
   function icon(id, size = 20) {
     return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${id === 'play' ? 'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]}"/></svg>`;
   }
+  function discordLink(label = 'Discord', withIcon = false) {
+    if (typeof discordInvite !== 'string' ||
+        !/^https:\/\/(?:discord\.gg\/|discord\.com\/invite\/)[a-zA-Z0-9_-]{2,64}\/?$/.test(discordInvite)) return '';
+    return `<a class="discord-link" href="${escape(discordInvite)}" target="_blank" rel="noopener noreferrer"
+      aria-label="${escape(label)} (в новой вкладке)">${withIcon ? icon('users', 20) : ''}${escape(label)}${icon('arrow', 15)}</a>`;
+  }
 
   const nav = { '': 'Главная', guides: 'Путеводитель', map: 'Карта сада', news: 'Новости', gallery: 'Галерея', rules: 'Правила', donate: 'Донат' };
   const names = { ...nav, start: 'Как начать играть', support: 'Обратная связь', appeal: 'Обжалование наказания', account: 'Личный кабинет' };
   const brand = `<a href="#/" class="brand"><img width="44" height="44" src="assets/portal.svg" alt="">Irlyandia</a>`;
   $('#header').innerHTML = `<div class="wrap top">${brand}
     <nav id="nav" aria-label="Основное меню">${Object.entries(nav).map(([id, title]) =>
-      `<a data-page="${id}" href="#/${id}">${id==='donate'?icon('gem',18):''}${title}</a>`).join('')}</nav>
+      `<a data-page="${id}" href="#/${id}">${id==='donate'?icon('gem',18):''}${title}</a>`).join('')}${discordLink()}</nav>
     <div class="top-tools"><a class="support-link" title="Поддержка" aria-label="Поддержка" href="#/support" data-page="support">${icon('help',20)}</a>
     <a class="account-link" title="Личный кабинет" aria-label="Личный кабинет" href="#/account" data-page="account">${icon('profile',19)} Кабинет</a></div>
     <button id="burger" aria-controls="nav" aria-label="Меню" aria-expanded="false">${icon('menu',24)}</button>
@@ -59,7 +65,7 @@
   $('#footer').innerHTML = `<div class="wrap">
     <div class="bottom">${brand}<div class="bottom-links">
       <a href="#/start">Как войти</a><a href="#/rules">Правила</a><a href="#/account">Личный кабинет</a><a href="#/donate">Донат</a>
-      <a href="#/support">Обратная связь</a><a href="#/appeal">Обжалование</a>
+      <a href="#/support">Обратная связь</a><a href="#/appeal">Обжалование</a>${discordLink()}
     </div></div>
     <div class="fineprint"><p>Irlyandia — неофициальный сервер Minecraft. Проект не связан с Mojang или Microsoft и не одобрен ими.</p>
     <span>${config.preview ? 'Демоверсия сайта' : config.service ? 'Irlyandia' : 'Локальный просмотр'}</span></div></div>`;
@@ -109,6 +115,7 @@
             <a class="btn primary" href="#/start">${icon('play',19)}Начать играть</a>
             <a class="btn secondary" href="#/map">${icon('map',21)}Карта сада</a>
           </div>
+          ${discordLink('Найти компанию в Discord', true)}
           ${config.address ? `<button class="address-link" data-copy="${escape(config.address)}">${icon('copy',16)}${escape(config.address)}</button>` : ''}
         </div>
         <div class="slides" role="group" aria-label="Сменить иллюстрацию">
@@ -435,7 +442,7 @@
     if ($('#sf-manual')) window.mountSlimefun($('#sf-manual'),id,key,{icon,copy,escape,steps});
     if (page==='account') dispose = window.mountAccount($('#module-root'), id);
     if (page==='donate') dispose = window.mountDonate($('#module-root'), id);
-    if ($('#support-form')) window.mountSupport($('#support-form'),page==='appeal');
+    if ($('#support-form')) window.mountSupport($('#support-form'),page==='appeal',discordLink('Открыть Discord'));
     if ($('#status')) dispose = watchStatus();
     if ($('.catalog') && $('.search')) {
       const input = $('.search input');

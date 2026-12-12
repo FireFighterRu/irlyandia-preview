@@ -26,7 +26,7 @@
     stroke-linejoin="round">${drawings[key]}</svg>`;
   const options = items => Array.from(items, item => `<option>${item}</option>`).join('');
 
-  window.mountSupport = (container, appeal) => {
+  window.mountSupport = (container, appeal, discordLink = '') => {
     const kinds = appeal ? [...deadlines.keys(), 'Предупреждение', 'Другое наказание'] : topics.keys();
     const replies = appeal ? ['В ответ на обращение', 'По электронной почте'] :
       ['Ответ не нужен', 'В игре по нику', 'В ответ на обращение', 'По электронной почте'];
@@ -86,6 +86,12 @@
           </label>
         </form>
         <aside class="sup-aside">
+          ${discordLink ? `<div class="sup-box">
+            <h2>Помощь в Discord</h2>
+            <p>Скопируй черновик. В канале «создать-обращение» введи <strong>/жалоба</strong> и выбери тему. Вставь текст только в закрытый канал, который откроет Искорка.</p>
+            <p>Жалобу на команду адресуй только владельцу.</p>
+            ${discordLink}
+          </div>` : ''}
           <div class="sup-box">
             <h2>${appeal ? 'Кто пересмотрит решение' : 'Как передать обращение'}</h2>
             <p>${appeal ?

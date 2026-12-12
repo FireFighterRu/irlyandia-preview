@@ -1,4 +1,5 @@
 window.IRLY_CONTENT = {
+  discordInvite: 'https://discord.gg/gXveUHsKJT',
   guides: [
     {
       id: 'garden',

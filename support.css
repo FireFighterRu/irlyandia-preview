@@ -157,6 +157,7 @@
 .sup-box p + p { margin-top: 12px; }
 .sup-box a, .sup-times .sup-active { color: var(--accent); }
 .sup-box a { text-decoration: underline; text-underline-offset: 3px; }
+.sup-box .discord-link { margin-top: 8px; min-height: 44px; }
 .sup-times { margin: 0 0 16px; }
 .sup-times div {
   display: flex;
