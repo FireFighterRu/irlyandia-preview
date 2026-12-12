@@ -110,7 +110,7 @@
         <div class="hero-info">
           <div class="edition"><img src="assets/block.svg" width="24" height="26" alt="">Minecraft Java Edition <span>26.2</span>${config.preview ? '<span>Демо</span>' : ''}</div>
           <h1><img src="assets/wordmark.svg" alt="Irlyandia" width="640" height="116"></h1>
-          <p>Сервер выживания с городами, квестами и&nbsp;технологиями Slimefun. Основной мир без&nbsp;плановых вайпов.</p>
+          <p>Сервер выживания с городами, квестами и&nbsp;технологиями Slimefun. Основной мир без&nbsp;плановых вайпов. Подойдёт любая копия игры. Лицензия не обязательна.</p>
           <div class="buttons">
             <a class="btn primary" href="#/start">${icon('play',19)}Начать играть</a>
             <a class="btn secondary" href="#/map">${icon('map',21)}Карта сада</a>
@@ -228,12 +228,12 @@
   const copy = text => `<button class="copy" data-copy="${escape(text)}" aria-label="Скопировать ${escape(text)}"><code>${escape(text)}</code>${icon('copy',17)}</button>`;
   const steps = texts => `<ol class="steps">${texts.map(text=>`<li>${escape(text)}</li>`).join('')}</ol>`;
   function startPage() {
-    return `${heading('Как начать играть','Для Irlyandia нужен Minecraft Java Edition 26.2. Играть можно без сборки модов и отдельного лаунчера.')}
+    return `${heading('Как начать играть','Для входа подойдёт любая копия Minecraft Java Edition 26.2. Лицензия не обязательна.')}
       <div class="start-grid">
         <section>
           <h2>Подключение</h2>
           ${steps([
-            'Запусти лицензионную версию Minecraft Java Edition 26.2. Совместимость с другими версиями пока проверяем.',
+            'Запусти игру версии 26.2. Сборка модов и отдельный лаунчер не нужны. Совместимость с другими версиями пока проверяем.',
             'Открой «Сетевая игра» → «Добавить сервер». В поле «Название» напиши Irlyandia.',
             (config.address ? 'Скопируй адрес' : 'Когда появится адрес, скопируй его') + ' в поле «Адрес сервера» и нажми «Готово». Выбери Irlyandia в списке и нажми «Подключиться».',
             'При первом входе следуй подсказкам в игре. Придумай отдельный пароль и никому его не сообщай. Разреши загрузку ресурспака для мебели и значков.'
