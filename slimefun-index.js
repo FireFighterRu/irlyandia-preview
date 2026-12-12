@@ -1250,7 +1250,21 @@ window.IRLY_SF_INDEX = [
 {"id":"NUGGET_CAST_MAGNONIUM","title":"Самородок: Магноний","en":"Magnonium Nugget","addon":"SlimeTinker"},
 {"id":"BLOCK_CAST_MAGNONIUM","title":"Блок: Магноний","en":"Magnonium Block","addon":"SlimeTinker"},
 {"id":"NUGGET_CAST_STAINLESSSTEEL","title":"Самородок: Нержавеющая сталь","en":"Stainless Steel Nugget","addon":"SlimeTinker"},
-{"id":"BLOCK_CAST_STAINLESSSTEEL","title":"Блок: Нержавеющая сталь","en":"Stainless Steel Block","addon":"SlimeTinker"}
+{"id":"BLOCK_CAST_STAINLESSSTEEL","title":"Блок: Нержавеющая сталь","en":"Stainless Steel Block","addon":"SlimeTinker"},
+{"id":"SLIME_STEEL_HELMET","title":"Слизневый шлем","en":"Slime Helmet","addon":"Slimefun"},
+{"id":"SLIME_STEEL_CHESTPLATE","title":"Слизневый нагрудник","en":"Slime Chestplate","addon":"Slimefun"},
+{"id":"SLIME_STEEL_LEGGINGS","title":"Слизневые поножи","en":"Slime Leggings","addon":"Slimefun"},
+{"id":"SLIME_STEEL_BOOTS","title":"Слизневые ботинки","en":"Slime Boots","addon":"Slimefun"},
+{"id":"SOULBOUND_SWORD","title":"Привязанный к душе меч","en":"Soulbound Sword","addon":"Slimefun"},
+{"id":"SOULBOUND_HELMET","title":"Привязанный к душе шлем","en":"Soulbound Helmet","addon":"Slimefun"},
+{"id":"SOULBOUND_CHESTPLATE","title":"Привязанный к душе нагрудник","en":"Soulbound Chestplate","addon":"Slimefun"},
+{"id":"SOULBOUND_LEGGINGS","title":"Привязанные к душе поножи","en":"Soulbound Leggings","addon":"Slimefun"},
+{"id":"SOULBOUND_BOOTS","title":"Привязанные к душе ботинки","en":"Soulbound Boots","addon":"Slimefun"},
+{"id":"IE_INFINITY_HELMET","title":"Корона бесконечности","en":"Infinity Crown","addon":"InfinityExpansion2"},
+{"id":"IE_INFINITY_CHESTPLATE","title":"Нагрудник бесконечности","en":"Infinity Chestplate","addon":"InfinityExpansion2"},
+{"id":"IE_INFINITY_LEGGINGS","title":"Поножи бесконечности","en":"Infinity Leggings","addon":"InfinityExpansion2"},
+{"id":"IE_INFINITY_BOOTS","title":"Ботинки бесконечности","en":"Infinity Boots","addon":"InfinityExpansion2"},
+{"id":"IE_INFINITY_SWORD","title":"Клинок космоса","en":"Blade of the Cosmos","addon":"InfinityExpansion2"}
 ];
 window.IRLY_SF_MATERIALS = {
   "BOOK": "Книга",
