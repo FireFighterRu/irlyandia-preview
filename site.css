@@ -109,7 +109,18 @@ h3 { font-size: clamp(20px, 1.7vw, 25px) }
 .btn.secondary:hover { border-color: #89d4c6; background: #102e33d9 }
 .btn:hover { transform: translateY(-2px) }
 .btn:active { transform: translateY(1px) }
-.address-link { display:flex; gap: 8px; align-items:center; margin-top:18px }
+.address-link { display:flex; gap:8px; align-items:center; min-height:44px; color:var(--accent); text-align:left; font-weight:650; max-width:100% }
+.address-link code { font:inherit; font-variant-numeric:tabular-nums; white-space:nowrap; user-select:text }
+.address-link:hover { color:#b5ffed }
+.brand-block { display:grid; justify-items:start; flex-shrink:0 }
+.brand-block .address-link { min-height:24px; font-size:13px; gap:6px; line-height:1.15 }
+.brand-block .address-link svg { width:14px; height:14px }
+.hero .address-link, .notice .address-link, .page>.address-link { border-radius:11px; border:1px solid #335659; padding:9px 14px; background:#07191dde }
+.hero .address-link:hover, .notice .address-link:hover, .page>.address-link:hover { border-color:var(--accent) }
+.hero .address-link { margin-top:8px }
+.notice .address-link { width:100%; justify-content:space-between }
+.page>.address-link { margin:-12px 0 24px; flex-wrap:wrap }
+.page>.address-link span { font-size:14px; color:var(--muted); font-weight:500; margin-right:6px }
 .hero .discord-link { min-height:44px; margin-top:10px; gap:9px; text-shadow:0 1px 5px #03161b }
 .slides, .dots { display: flex; align-items:center }
 .slides { position:absolute; bottom: 10%; right: 0; gap: 16px }
@@ -156,6 +167,16 @@ h3 { font-size: clamp(20px, 1.7vw, 25px) }
 .status-block a svg:last-child { margin-left:auto; color:var(--muted) }
 .status-block span { font-size:14px; color:var(--muted); line-height:1.25; display:block }
 .status-block strong { display:block; font-size: 18px; font-weight:650; letter-spacing:-.02em; margin-top:4px; font-variant-numeric:tabular-nums }
+.status-block .address-link { display:grid; grid-template-columns:max-content auto; gap:4px 8px; line-height:1.3; font-size:16px; letter-spacing:-.02em }
+.status-block .address-link span { grid-column:1 / -1; font-weight:500 }
+@media (min-width:761px) {
+  .status-block:has(.address-link) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .status-block:has(.address-link)>* { padding:0 clamp(16px,1.6vw,27px); column-gap:10px }
+}
+@media (min-width:761px) and (max-width:1180px) {
+  .status-block:has(.address-link) { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:24px }
+  .status-block:has(.address-link)>:nth-child(3) { border-left:0 }
+}
 .stories { display:grid; gap:0 }
 .story { display:flex; align-items:center; gap:28px; padding:24px 0; border-bottom:1px solid var(--line) }
 .story:first-child { padding-top:0 }
@@ -326,6 +347,7 @@ body:has(dialog[open]) { overflow:hidden }
   .feature-foot h3 { font-size:23px }
   .status-block { margin:30px 0 38px; padding:6px 20px; display:block }
   .status-block>div, .status-block>a { padding:16px 0; gap:16px }
+  .status-block .address-link { width:100%; padding:16px 0 }
   .status-block > :not(:first-child) { border-left:0; border-top:1px solid var(--line) }
   .story { gap:16px; align-items:flex-start }
   .story>svg { display:none }
@@ -358,6 +380,9 @@ body:has(dialog[open]) { overflow:hidden }
   .hero .btn { font-size:15px; padding:0 15px; min-height:48px; gap:8px; flex-grow:1 }
   .hero .btn svg { width:18px }
   .hero .discord-link { display:flex; justify-content:center; font-size:15px }
+  .hero .address-link { margin:4px auto 0 }
+  .brand-block .address-link { font-size:12px; gap:4px }
+  .brand-block .address-link svg { width:13px; height:13px }
   .landscape.irly { background-position:78% top; background-size:auto 78% }
   .landscape.portal, .landscape.lab { background-size:auto 249%; background-position-x:61% }
   .landscape.lab { background-position-y:112% }

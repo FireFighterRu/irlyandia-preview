@@ -54,7 +54,11 @@
 
   const nav = { '': 'Главная', guides: 'Путеводитель', map: 'Карта сада', news: 'Новости', gallery: 'Галерея', rules: 'Правила', donate: 'Донат' };
   const names = { ...nav, start: 'Как начать играть', support: 'Обратная связь', appeal: 'Обжалование наказания', account: 'Личный кабинет' };
-  const brand = `<a href="#/" class="brand"><img width="44" height="44" src="assets/portal.svg" alt="">Irlyandia</a>`;
+  const gameAddress = config.address ? escape(config.address) : '';
+  const addressButton = (label = '') => gameAddress ? `<button type="button" class="address-link"
+    data-copy="${gameAddress}" aria-label="Скопировать адрес сервера ${gameAddress}" title="Скопировать адрес сервера">
+    ${label ? `<span>${label}</span>` : ''}<code>${gameAddress}</code>${icon('copy',16)}</button>` : '';
+  const brand = `<div class="brand-block"><a href="#/" class="brand"><img width="44" height="44" src="assets/portal.svg" alt="">Irlyandia</a>${addressButton()}</div>`;
   $('#header').innerHTML = `<div class="wrap top">${brand}
     <nav id="nav" aria-label="Основное меню">${Object.entries(nav).map(([id, title]) =>
       `<a data-page="${id}" href="#/${id}">${id==='donate'?icon('gem',18):''}${title}</a>`).join('')}${discordLink()}</nav>
@@ -116,7 +120,7 @@
             <a class="btn secondary" href="#/map">${icon('map',21)}Карта сада</a>
           </div>
           ${discordLink('Найти компанию в Discord', true)}
-          ${config.address ? `<button class="address-link" data-copy="${escape(config.address)}">${icon('copy',16)}${escape(config.address)}</button>` : ''}
+          ${addressButton()}
         </div>
         <div class="slides" role="group" aria-label="Сменить иллюстрацию">
           <button data-turn="-1" aria-label="Предыдущая иллюстрация">${icon('prev')}</button>
@@ -165,11 +169,13 @@
 
   function statusBlock() {
     if (config.preview) return `<section class="status-block" aria-label="Знакомство с проектом">
+      ${addressButton('Адрес сервера')}
       <a href="#/slimefun">${icon('book',24)}<div><span>Справочник Slimefun</span><strong>С чего начать</strong></div>${icon('next',18)}</a>
       <a href="#/gallery">${icon('expand',24)}<div><span>Галерея</span><strong>12 видов сада</strong></div>${icon('next',18)}</a>
       <a href="#/rules/worlds">${icon('clock',24)}<div><span>Миры и вайпы</span><strong>Как сохранить вещи</strong></div>${icon('next',18)}</a>
     </section>`;
     return `<section class="status-block" aria-label="Информация о сервере">
+      ${addressButton('Адрес сервера')}
       <div>${icon('server',24)}<div><span>Статус сервера</span><strong id="status">Нет данных</strong></div></div>
       <div>${icon('users',24)}<div><span>Игроков онлайн</span><strong id="players">Нет данных</strong></div></div>
       <a href="#/rules/worlds">${icon('clock',24)}<div><span id="reset-label">Первый вайп Ада и Энда</span>
@@ -235,14 +241,14 @@
           ${steps([
             'Запусти игру версии 26.2. Сборка модов и отдельный лаунчер не нужны. Совместимость с другими версиями пока проверяем.',
             'Открой «Сетевая игра» → «Добавить сервер». В поле «Название» напиши Irlyandia.',
-            (config.address ? 'Скопируй адрес' : 'Когда появится адрес, скопируй его') + ' в поле «Адрес сервера» и нажми «Готово». Выбери Irlyandia в списке и нажми «Подключиться».',
+            'Нажми на адрес на этой странице, вставь его в поле «Адрес сервера» и нажми «Готово». Выбери Irlyandia в списке и нажми «Подключиться».',
             'При первом входе следуй подсказкам в игре. Придумай отдельный пароль и никому его не сообщай. Разреши загрузку ресурспака для мебели и значков.'
           ])}
         </section>
         <aside class="notice">
           <div class="cover portal"></div>
           <div><h2>Адрес сервера</h2>
-            ${config.address ? copy(config.address) : '<p>Адрес появится после объявления открытия. Вход планируем сделать бесплатным, без заявок.</p>'}
+            ${addressButton()}
             <a class="text-link" href="#/news">Новости проекта ${icon('right',18)}</a>
           </div>
         </aside>
@@ -287,6 +293,7 @@
   const ruleKeys = ['login','pvp','property','worlds','chat','conduct','complaints','appeals'];
   function ruleList(open) {
     return `${heading('Правила сервера','Редакция к открытию Irlyandia. Перед первым входом загляни в разделы о PvP, защите построек и вайпах.')}
+      ${addressButton('Адрес сервера')}
       <div class="rules">${rules.map((r,i)=>`<details id="rule-${ruleKeys[i]}" ${open===ruleKeys[i]?'open':''}>
         <summary><span>0${i+1}</span>${escape(r.title)}${icon('down')}</summary>
         <div>${paragraphs(r.paragraphs)}
