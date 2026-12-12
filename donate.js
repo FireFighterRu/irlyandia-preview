@@ -4580,7 +4580,10 @@ function card(p){
   </article>`;
 }
 
-window.mountDonate=(container,subsection)=>{
+// Public, read-only catalogue of display assets for the player profile mockup.
+window.irlyLookbook=Object.freeze(products.filter(p=>['pets','titles','items','sf','sets','style'].includes(p.category))
+  .map(p=>Object.freeze({id:p.id,name:p.sf?p.sf.look:p.name,category:p.category,tone:p.tone,icon:()=>sprite(p.id)})));
+window.mountDonate=(container,subsection,variant)=>{
   let category=Object.hasOwn(categories,subsection)?subsection:'all', unit='RUB', pending=null, gearFilter='all';
   container.innerHTML=`<section class="ds-shop" aria-label="Витрина доната">
     <div class="ds-banner">
@@ -4729,6 +4732,7 @@ window.mountDonate=(container,subsection)=>{
       ${o.months?`<div class="ds-deal">${avg(o)}${o.months>1?' · экономия '+money(p.price*o.months-o.amount)+' при оплате сразу':''}</div>`:''}
       <p>${o.kind==='replica'?p.sf.look:p.description}</p>${research}${example(p,o)}${fitting(p)}
       <ul>${list.map(s=>`<li>${s}</li>`).join('')}</ul>${extra}
+      ${window.profileTryURL?.(p.id,o.kind)?`<a class="ds-link ps-try" href="${window.profileTryURL(p.id,o.kind)}">Примерить в профиле →</a>`:''}
       <div class="ds-bottom"><b>${price(o)}</b><button type="button" class="ds-add" data-donate="add" data-choice="${o.sku}">${selected?(p.custom||p.pick?'Обновить':'В корзине'):'В корзину'}</button></div>
       <small class="ds-warning">Пример товара. Оплата и выдача отключены.</small></div>`);
     fit(p);
@@ -4843,7 +4847,10 @@ window.mountDonate=(container,subsection)=>{
   filter();
   if(subsection==='cart'||subsection==='checkout')basket(subsection==='checkout');
   else if(subsection==='compare')compare();
-  else if(product.has(subsection))detail(options(subsection)[0]);
+  else if(product.has(subsection)){
+    const variants=options(subsection);
+    detail(variant==='replica'&&product.get(subsection).sf?variants.find(o=>o.kind==='replica'):variants[0]);
+  }
   return ()=>{if(dlg.open)dlg.close();};
 };
 })();

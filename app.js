@@ -52,7 +52,7 @@
       aria-label="${escape(label)} (в новой вкладке)">${withIcon ? icon('users', 20) : ''}${escape(label)}${icon('arrow', 15)}</a>`;
   }
 
-  const nav = { '': 'Главная', guides: 'Путеводитель', map: 'Карта сада', news: 'Новости', gallery: 'Галерея', rules: 'Правила', donate: 'Донат' };
+  const nav = { '': 'Главная', guides: 'Путеводитель', map: 'Карта сада', news: 'Новости', gallery: 'Галерея', players: 'Игроки', rules: 'Правила', donate: 'Донат' };
   const names = { ...nav, start: 'Как начать играть', support: 'Обратная связь', appeal: 'Обжалование наказания', account: 'Личный кабинет' };
   const gameAddress = config.address ? escape(config.address) : '';
   const addressButton = (label = '') => gameAddress ? `<button type="button" class="address-link"
@@ -68,7 +68,7 @@
   </div>`;
   $('#footer').innerHTML = `<div class="wrap">
     <div class="bottom">${brand}<div class="bottom-links">
-      <a href="#/start">Как войти</a><a href="#/rules">Правила</a><a href="#/account">Личный кабинет</a><a href="#/donate">Донат</a>
+      <a href="#/start">Как войти</a><a href="#/rules">Правила</a><a href="#/players">Игроки</a><a href="#/account">Личный кабинет</a><a href="#/donate">Донат</a>
       <a href="#/support">Обратная связь</a><a href="#/appeal">Обжалование</a>${discordLink()}
     </div></div>
     <div class="fineprint"><p>Irlyandia — неофициальный сервер Minecraft. Проект не связан с Mojang или Microsoft и не одобрен ими.</p>
@@ -430,6 +430,9 @@
         title = 'Slimefun';
         body = '<div id="sf-manual"></div>';
         break;
+      case 'players':
+        body = crumb(id?'players':'') + '<div id="module-root"></div>';
+        break;
       case 'account': case 'donate':
         body = heading(names[page]) + '<div id="module-root"></div>';
         break;
@@ -449,8 +452,9 @@
     });
     if ($('#garden-map')) dispose = window.mountGardenMap($('#garden-map'));
     if ($('#sf-manual')) window.mountSlimefun($('#sf-manual'),id,key,{icon,copy,escape,steps});
+    if (page==='players') dispose = window.mountPlayers($('#module-root'),id,key);
     if (page==='account') dispose = window.mountAccount($('#module-root'), id);
-    if (page==='donate') dispose = window.mountDonate($('#module-root'), id);
+    if (page==='donate') dispose = window.mountDonate($('#module-root'), id, key);
     if ($('#support-form')) window.mountSupport($('#support-form'),page==='appeal',discordLink('Открыть Discord'));
     if ($('#status')) dispose = watchStatus();
     if ($('.catalog') && $('.search')) {
