@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.6 -0.5 64.2 11.6" fill-rule="evenodd">
+  <title>IRLYANDIA</title>
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#fffef2"/><stop offset=".52" stop-color="#fffef4"/><stop offset="1" stop-color="#d8fff2"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#448d8a"/><stop offset="1" stop-color="#089886"/>
+    </linearGradient>
+    <g id="letters">
+      <path d="M0 0h3v9H0z"/>
+      <path transform="translate(4)" d="M0 0h6v1h1v4H6v1h1v3H4.4V6H2.6v3H0zM2.6 2v2h1.8V2z"/>
+      <path d="M12 0h2.7v6.8H18V9h-6z"/>
+      <path d="M18 0h2.6v3h2.8V0H26v4h-1v1h-1.6v4h-2.8V5H19V4h-1z"/>
+      <g id="a"><path transform="translate(27)" d="M0 1h1V0h5v1h1v8H4.4V6H2.6v3H0zm2.6 1.1v2h1.8v-2z"/></g>
+      <path transform="translate(35)" d="M0 0h2.5v1h1v1.5h1V4h1V0H8v9H5.5V8h-1V6.5h-1V5h-1v4H0z"/>
+      <path transform="translate(44)" d="M0 0h6v1h1v7H6v1H0zm2.6 2.1v4.8h1.8V2.1z"/>
+      <path d="M52 0h3v9h-3z"/>
+      <use href="#a" x="29"/>
+    </g>
+  </defs>
+  <g stroke="#071d20" stroke-width=".84" fill="#071d20">
+    <use href="#letters" y="1.25"/><use href="#letters" y=".65"/><use href="#letters"/>
+  </g>
+  <use href="#letters" fill="#075a5b" y="1.25"/>
+  <use href="#letters" fill="url(#edge)" y=".94"/>
+  <use href="#letters" fill="#42bba9" y=".6"/>
+  <use href="#letters" fill="#96d7c6" y=".29"/>
+  <use href="#letters" fill="url(#stone)"/>
+  <path d="M0 .03h3m1 0h6m2 0h2.7m3.3 0h2.6m2.8 0H26m2 0h5m2 0h2.5m3 0H43m1 0h6m2 0h3m2 0h5" stroke="white" stroke-width=".14"/>
+</svg>

@@ -1,0 +1,251 @@
+.igmap {
+  --igmap-ink: #f3fcf8;
+  --igmap-accent: #42e2c4;
+  --igmap-line: #ffffff19;
+  container-type: inline-size;
+  color: var(--igmap-ink);
+  font: inherit;
+}
+
+.igmap *, .igmap *::before, .igmap *::after { box-sizing: border-box; }
+.igmap button, .igmap select {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.igmap :is(button, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--igmap-accent);
+  outline-offset: -3px;
+}
+.igmap svg { display: block; flex-shrink: 0; }
+.igmap-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 30cqi, 350px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--igmap-line);
+  background: #112928;
+}
+.igmap-view {
+  position: relative;
+  isolation: isolate;
+  background: #183c33;
+  overflow: hidden;
+  min-height: clamp(545px, 54cqi, 650px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.igmap-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  overflow: hidden;
+  overflow: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+.igmap-canvas:focus-visible { z-index: 1; }
+.igmap-canvas.igmap-zoomed { cursor: grab; }
+.igmap-canvas.igmap-zoomed.igmap-dragging { cursor: grabbing; }
+.igmap-board, .igmap-board::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.igmap-board::before {
+  content: "";
+  inset: -50%;
+  background: url("./garden.svg") center/100% 100% no-repeat;
+}
+.igmap-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 56%, #0419126e 105%);
+  pointer-events: none;
+}
+.igmap .igmap-pin {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border: 2px solid #d5fdec;
+  border-radius: 50%;
+  background: #0c302e;
+  color: var(--igmap-ink);
+  box-shadow: 0 2px 6px #051e1acc, 0 0 0 2px #09272066;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+  transition: background-color .16s, color .16s, box-shadow .16s;
+}
+.igmap .igmap-pin[aria-pressed="true"] {
+  z-index: 2;
+  background: var(--igmap-accent);
+  color: #042320;
+  border-color: #dbfff8;
+  box-shadow: 0 0 0 3px #12443c, 0 0 0 8px #42e2c43b, 0 3px 8px #051e1acc;
+}
+.igmap-north {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  left: 20px;
+  top: 18px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 750;
+  filter: drop-shadow(0 2px 3px #05251c);
+}
+.igmap-controls {
+  display: grid;
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  z-index: 3;
+  border-radius: 12px;
+  border: 1px solid #ffffff36;
+  background: #08201ff0;
+  box-shadow: 0 3px 12px #06151842;
+  overflow: hidden;
+}
+.igmap .igmap-control { display: grid; place-items: center; width: 44px; height: 44px; }
+.igmap .igmap-control + .igmap-control { border-top: 1px solid var(--igmap-line); }
+.igmap .igmap-control:disabled { opacity: .43; cursor: default; }
+.igmap-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 22px;
+  border-left: 1px solid var(--igmap-line);
+  min-width: 0;
+}
+.igmap-legend {
+  display: grid;
+  grid-template-rows: auto repeat(11, minmax(36px, 1fr));
+  flex: 1;
+  gap: 1px;
+}
+.igmap-caption {
+  color: #a4b8b5;
+  letter-spacing: .12em;
+  font-size: 12px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 0 11px 11px;
+}
+.igmap .igmap-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  gap: 10px;
+  color: #def1ed;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  font-weight: 550;
+  transition: background-color .16s, color .16s;
+}
+.igmap-item span {
+  color: #8db4ae;
+  font-size: 12px;
+  width: 21px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.igmap-item svg { margin-left: auto; visibility: hidden; width: 17px; }
+.igmap .igmap-item[aria-pressed="true"] {
+  background: #42e2c41b;
+  color: var(--igmap-accent);
+}
+.igmap-item[aria-pressed="true"] span { color: inherit; }
+.igmap-item[aria-pressed="true"] svg { visibility: visible; }
+.igmap-details {
+  border-top: 1px solid var(--igmap-line);
+  padding: 16px 8px 0 10px;
+  min-height: 136px;
+}
+.igmap-details strong { font-size: 17px; font-weight: 650; line-height: 1.35; }
+.igmap-details p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #b7ceca; }
+.igmap-chooser { display: none; }
+@media (hover: hover) {
+  .igmap .igmap-control:hover:not(:disabled), .igmap .igmap-item[aria-pressed="false"]:hover {
+    background: #effff811;
+    color: var(--igmap-accent);
+  }
+  .igmap .igmap-pin:hover {
+    background: #defdf7;
+    border-color: #defdf7;
+    color: #08201f;
+  }
+}
+@container (max-width: 860px) {
+  .igmap-layout { grid-template-columns: minmax(0, 1fr); }
+  .igmap-view { min-height: 0; height: min(106cqi, 615px); }
+  .igmap-panel { border: 0; border-top: 1px solid var(--igmap-line); padding: 16px; gap: 12px; }
+  .igmap-legend, .igmap-details strong { display: none; }
+  .igmap-chooser {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+  .igmap-chooser .igmap-control, .igmap-picker {
+    background: #193736;
+    border-radius: 10px;
+    color: var(--igmap-accent);
+  }
+  .igmap-picker { position: relative; }
+  .igmap-picker select {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    padding: 0 32px 0 14px;
+    border-radius: 10px;
+    color: var(--igmap-ink);
+    color-scheme: dark;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .igmap-picker svg { position: absolute; top: 12px; right: 9px; pointer-events: none; }
+  .igmap-details { padding: 0 2px; min-height: 3em; border: 0; }
+  .igmap-details p { margin: 0; font-size: 15px; }
+}
+@container (max-width: 540px) {
+  .igmap .igmap-pin { width: clamp(24px, 7.7%, 34px); height: clamp(24px, 7.7%, 34px); font-size: 11px; }
+  .igmap .igmap-zoomed .igmap-pin { font-size: 12px; }
+  .igmap-north { top: 12px; left: 14px; font-size: 11px; }
+  .igmap-north svg { width: 18px; height: 23px; }
+  .igmap-controls { bottom: 10px; right: 9px; }
+  .igmap .igmap-controls .igmap-control { width: 38px; height: 40px; }
+  .igmap-panel { padding: 12px; }
+  .igmap-chooser { gap: 6px; }
+  .igmap-picker select { padding: 0 26px 0 9px; font-size: 14px; }
+  .igmap-picker svg { width: 16px; right: 6px; }
+  .igmap-details { min-height: 68px; }
+}
+@container (max-width: 375px) {
+  .igmap-chooser { gap: 5px; grid-template-columns: minmax(0, 1fr) 40px; }
+  .igmap-chooser .igmap-control:first-child { display: none; }
+  .igmap-chooser .igmap-control { width: 40px; }
+  .igmap .igmap-pin[aria-pressed="true"] { box-shadow: 0 0 0 2px #12443c, 0 0 0 5px #42e2c43b; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .igmap .igmap-pin, .igmap .igmap-item { transition: none; }
+}
