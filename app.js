@@ -114,7 +114,7 @@
         <div class="hero-info">
           <div class="edition"><img src="assets/block.svg" width="24" height="26" alt="">Minecraft Java Edition <span>26.2</span>${config.preview ? '<span>Демо</span>' : ''}</div>
           <h1><img src="assets/wordmark.svg" alt="Irlyandia" width="640" height="116"></h1>
-          <p>Сервер выживания с городами, квестами и&nbsp;технологиями Slimefun. Основной мир без&nbsp;плановых вайпов. Подойдёт любая копия игры. Лицензия не обязательна.</p>
+          <p>Сервер выживания с городами, квестами и&nbsp;технологиями Slimefun.</p>
           <div class="buttons">
             <a class="btn primary" href="#/start">${icon('play',19)}Начать играть</a>
             <a class="btn secondary" href="#/map">${icon('map',21)}Карта сада</a>
@@ -160,26 +160,27 @@
       <section>${sectionHead('Путеводитель','guides','Все гайды','<img width="34" height="32" src="assets/book.svg" alt="">')}
         <div class="features">${guides.slice(0,3).map(featured).join('')}</div>
       </section>
-      ${statusBlock()}
+      ${statusBlock({showReset:false})}
       <section>${sectionHead('Новости','news','Все новости',icon('list',28))}
         <div class="stories">${news.slice(0,3).map(story).join('')}</div>
       </section>
     </div>`;
   }
 
-  function statusBlock() {
+  function statusBlock({showReset=true}={}) {
+    const rulesLink = `<a href="#/rules">${icon('list',24)}<div><span>Правила игры</span><strong>Что важно знать</strong></div>${icon('next',18)}</a>`;
     if (config.preview) return `<section class="status-block" aria-label="Знакомство с проектом">
       ${addressButton('Адрес сервера')}
       <a href="#/slimefun">${icon('book',24)}<div><span>Справочник Slimefun</span><strong>С чего начать</strong></div>${icon('next',18)}</a>
       <a href="#/gallery">${icon('expand',24)}<div><span>Галерея</span><strong>12 видов сада</strong></div>${icon('next',18)}</a>
-      <a href="#/rules/worlds">${icon('clock',24)}<div><span>Миры и вайпы</span><strong>Как сохранить вещи</strong></div>${icon('next',18)}</a>
+      ${showReset ? `<a href="#/rules/worlds">${icon('clock',24)}<div><span>Миры и вайпы</span><strong>Как сохранить вещи</strong></div>${icon('next',18)}</a>` : rulesLink}
     </section>`;
     return `<section class="status-block" aria-label="Информация о сервере">
       ${addressButton('Адрес сервера')}
       <div>${icon('server',24)}<div><span>Статус сервера</span><strong id="status">Нет данных</strong></div></div>
       <div>${icon('users',24)}<div><span>Игроков онлайн</span><strong id="players">Нет данных</strong></div></div>
-      <a href="#/rules/worlds">${icon('clock',24)}<div><span id="reset-label">Первый вайп Ада и Энда</span>
-        <strong id="reset">Дата не объявлена</strong></div>${icon('next',18)}</a>
+      ${showReset ? `<a href="#/rules/worlds">${icon('clock',24)}<div><span id="reset-label">Первый вайп Ада и Энда</span>
+        <strong id="reset">Дата не объявлена</strong></div>${icon('next',18)}</a>` : rulesLink}
     </section>`;
   }
   function updateTimer() {
@@ -197,8 +198,9 @@
     $('#reset').textContent = Math.floor(sec/86400) + ' д. ' + clock;
   }
   function watchStatus() {
-    updateTimer();
-    const timer = config.firstReset ? setInterval(updateTimer,1000) : null;
+    const showTimer = config.firstReset && $('#reset');
+    if (showTimer) updateTimer();
+    const timer = showTimer ? setInterval(updateTimer,1000) : null;
     const controller = new AbortController();
     const renderStatus = async () => {
       let status = 'Нет данных', players = 'Нет данных';
