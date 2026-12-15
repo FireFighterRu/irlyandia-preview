@@ -1,0 +1,65 @@
+.catalog { grid-template-columns: repeat(6,minmax(0,1fr)) }
+.catalog .guide { grid-column:span 3 }
+.catalog .book-card { grid-column:span 2; display:flex; flex-direction:column; gap:0; align-items:stretch; padding:0; overflow:hidden }
+.book-card img { width:100%; aspect-ratio:1.88; object-fit:cover }
+.book-card div { padding:21px 22px 18px }
+.book-card > span { display:flex; margin-top:auto; align-items:center; gap:9px; color:var(--accent); font-size:15px; font-weight:650; padding:0 22px 21px }
+.book-heading { display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:5%; margin-bottom:44px }
+.book-heading img { width:100%; aspect-ratio:1.65; object-fit:cover; border-radius:19px }
+.book-heading h1 { font-size:clamp(34px,3.35vw,50px); text-wrap:balance }
+.book-heading p.lead { margin-bottom:22px; font-size:18px }
+.book-label { color:var(--accent); margin:0 0 15px; font-size:14px; letter-spacing:.075em; font-weight:700; text-transform:uppercase }
+.book-body { display:grid; grid-template-columns:minmax(252px,29%) minmax(0,760px); justify-content:space-between; align-items:start; gap:6%; border-top:1px solid var(--line); padding-top:38px }
+.book-toc { display:grid; background:var(--panel); border:1px solid var(--line); padding:22px; border-radius:17px }
+@media(min-width:941px) and (min-height:720px) { .book-toc { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto } }
+.book-toc h2 { font-size:20px; margin-bottom:12px }
+.book-toc a { display:flex; gap:11px; font-size:15px; line-height:1.4; padding:8px 0; color:#d5e0e1 }
+.book-toc a:hover, .book-toc a span, .book-text details[open] summary { color:var(--accent) }
+.book-toc a span { flex:none; width:20px; font-size:14px; font-weight:650; font-variant-numeric:tabular-nums }
+.book-toc small { margin-top:12px; padding-top:16px; border-top:1px solid #305054; color:var(--muted); font-size:14px }
+.book-text h2,.book-news h2 { font-size:clamp(23px,2.25vw,31px); text-wrap:balance; margin-bottom:18px; scroll-margin-top:24px }
+.book-text h2:focus { outline:none }
+.book-text h2:focus-visible { text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:6px; text-decoration-thickness:2px }
+.book-text section+section { margin-top:36px; border-top:1px solid var(--line); padding-top:34px }
+.book-text p { font-size:18px; line-height:1.68; color:#c8d8dc; margin-bottom:16px }
+.book-text .steps li { margin-bottom:15px; gap:13px }
+.book-text .steps li::before { width:30px; height:30px; border-radius:9px }
+.book-text .steps li div { min-width:0 }
+.book-copy { display:inline; max-width:100%; vertical-align:baseline; background:#123634; color:#7ff6db; border-radius:6px; padding:1px 6px; font-size:.9em; text-align:left; overflow-wrap:anywhere; line-height:1.5 }
+.book-copy:hover { background:#20524b }
+.book-copy svg { display:inline; margin-left:6px; vertical-align:-1px }
+.book-tip { color:#d7e9e9; margin-top:22px; background:#0f282c; border-left:3px solid #47c9ae; padding:17px 20px; border-radius:0 12px 12px 0; font-size:16px; line-height:1.65 }
+.book-text details { border-bottom:1px solid var(--line) }
+.book-text summary { cursor:pointer; padding:18px 0; font-size:17px; font-weight:600; display:flex; gap:16px; align-items:center; justify-content:space-between }
+.book-text details[open] summary svg { transform:rotate(180deg) }
+.book-news h2 { margin-top:36px }
+.book-more { display:flex; flex-wrap:wrap; gap:0 28px; margin-top:12px; border-bottom:1px solid var(--line); padding-bottom:25px }
+.book-calc { margin-top:22px; padding:22px; background:var(--panel); border:1px solid #325151; border-radius:16px }
+.book-fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0 14px }
+.book-calc label { min-width:0; font-size:15px; color:#d5e0e1 }
+.book-fields input { display:block; width:100%; border:1px solid #3c6262; background:var(--bg); border-radius:8px; padding:9px 12px; margin-top:6px; font-size:17px }
+.book-fields input:disabled { opacity:.4 }
+.book-check { display:flex; align-items:center; gap:8px }
+.book-check input { accent-color:var(--accent); width:18px; height:18px; margin:0 }
+.book-calc output { display:block; color:var(--accent); font-size:clamp(19px,2vw,24px); font-weight:650; margin:18px 0 5px; font-variant-numeric:tabular-nums }
+.book-calc small { color:var(--muted); font-size:14px }
+@media(max-width:1060px) { .catalog .book-card { grid-column:span 3 } }
+@media(max-width:940px) {
+  .book-heading { grid-template-columns:1.1fr 1fr; gap:22px; margin-bottom:28px }
+  .book-heading img { aspect-ratio:1.2 }
+  .book-heading h1 { font-size:32px }
+  .book-body { grid-template-columns:minmax(0,1fr); gap:28px; padding-top:0; border-top:0 }
+}
+@media(max-width:720px) {
+  .book-heading { grid-template-columns:minmax(0,1fr) }
+  .book-heading img { aspect-ratio:1.85 }
+  .catalog .guide { grid-column:1/-1 }
+  .book-card div { padding:18px }
+  .book-card > span { padding:0 18px 18px }
+  .book-heading p.lead,.book-text p,.book-text .steps li { font-size:16px }
+  .book-tip,.book-toc,.book-calc { padding:16px }
+  .book-fields { gap:8px }
+  .book-text .steps li { gap:10px }
+  .book-news .text-link,.book .text-link { white-space:normal; text-align:left }
+  .book .article-end { align-items:flex-start; flex-direction:column; gap:16px }
+}

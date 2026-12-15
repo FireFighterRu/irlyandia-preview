@@ -142,7 +142,8 @@
   const comfort = {id:'comfort',icon:'gear',title:'Моды и шейдеры',
     summary:'Как настроить плавную картинку, свет, воду и голосовой чат в Minecraft Java 26.2.',
     steps:['Minecraft без лишних хлопот Fabric API Sodium Iris Complementary Reimagined Plasmo Voice FPS настройки шейдеры шейдеров микрофон графика лаунчер'],commands:[]};
-  const catalogGuides = [comfort,...guides];
+  const books = window.IRLY_HANDBOOK?.guides || [];
+  const catalogGuides = [comfort,...books,...guides.filter(g=>g.id!=='decor'||!books.length)];
   const guideURL = g => g.id==='comfort' ? '#/comfort' : g.id==='tech' ? '#/slimefun' : '#/guides/'+g.id;
   const featured = g => `<a class="feature" href="${guideURL(g)}">
     <div class="feature-art ${featureArt[guides.indexOf(g)]}"></div>
@@ -269,7 +270,10 @@
         <strong>От первого верстака до автоматизации</strong>
         <span>Схемы станков, рецепты и все 9 дополнений ${icon('right')}</span></a>
       <label class="search">${icon('search',22)}<input type="search" autocomplete="off" placeholder="Например, приват или /shop" aria-label="Поиск по гайдам"></label>
-      <div class="catalog">${catalogGuides.map(g=>`<a class="guide" data-guide="${g.id}" href="${guideURL(g)}">
+      <div class="catalog">${catalogGuides.map(g=>g.cover || g===comfort ? `<a class="guide book-card" data-guide="${g.id}" href="${guideURL(g)}">
+        <img src="${g.cover || 'assets/comfort.png'}" loading="lazy" alt="">
+        <div><h2>${escape(g.title)}</h2><p>${escape(g.summary)}</p></div>
+        <span>Читать гайд ${icon('right',17)}</span></a>` : `<a class="guide" data-guide="${g.id}" href="${guideURL(g)}">
         <span class="mark">${icon(g.icon,25)}</span><div><h2>${escape(g.title)}</h2><p>${escape(g.summary)}</p></div>${icon('next')}</a>`).join('')}
       </div><div class="no-results" role="status" hidden>Подходящих гайдов пока нет. Попробуй другое слово. <button class="text-link" id="clear-search">Сбросить поиск</button></div>`;
   }
@@ -279,7 +283,10 @@
     const words = normalize(query.trim()).split(/\s+/);
     $$('[data-guide]').forEach((el,i) => {
       const item = catalogGuides[i];
-      const body = normalize([item.title,item.summary,...item.steps,...item.commands.flatMap(c=>[c.cmd,c.note])].join(' '));
+      const body = normalize([item.title,item.summary,item.keywords,...(item.steps||[]),
+        ...(item.commands||[]).flatMap(c=>[c.cmd,c.note]),
+        ...(item.sections||[]).flatMap(s=>[s.title,...s.paragraphs,...(s.steps||[]),s.tip]),
+        ...(item.faq||[]).flatMap(f=>[f.q,f.a])].join(' ').replaceAll('`',''));
       el.hidden = words.some(word=>!body.includes(word));
     });
     $('.no-results').hidden = !!$('.guide:not([hidden])');
@@ -291,6 +298,8 @@
       <div class="guide-body"><div>
         <div class="cover ${picture}"></div>${steps(g.steps)}
         ${g.id==='garden' ? '<a href="#/map" class="btn secondary">Открыть карту сада</a>' : ''}
+        ${g.id==='coins' ? '<a href="#/guides/jobs" class="btn secondary">Профессии и расчёт зарплаты</a>' : ''}
+        ${g.id==='shop' ? '<a href="#/guides/auction/3" class="btn secondary">Рассчитать минимум на аукционе</a>' : ''}
       </div><aside class="command-box"><h2>Команды</h2>
         ${g.commands.map(c=>`<div>${copy(c.cmd)}<p>${escape(c.note)}</p></div>`).join('')}</aside></div>
       <div class="article-end"><a class="text-link" href="#/guides">${icon('back')}Все гайды</a>
@@ -311,7 +320,7 @@
   function newsPost(n) {
     return `<article class="article">${crumb('news')}<div class="meta">${escape(n.category)}<time datetime="${n.date}">${date(n.date)}</time></div>
       <h1>${escape(n.title)}</h1><p class="lead">${escape(n.summary)}</p>
-      <img class="cover" src="${cover(n)}" alt="">${paragraphs(n.paragraphs)}
+      <img class="cover" src="${cover(n)}" alt="">${window.IrlyReader?.news(n,{escape,icon}) || paragraphs(n.paragraphs)}
       ${initialNews.includes(n) ? `
       <a class="text-link" href="#/${({garden:'map',portal:'rules/worlds',market:'guides/shop',cave:'support'})[n.image]}">
         ${({garden:'Карта сада',portal:'Правила вайпов',market:'Как найти товар',cave:'Обратная связь'})[n.image]} ${icon('right')}</a>` :
@@ -411,11 +420,17 @@
     if (dialog.open) dialog.close();
     const [page, id, key] = location.hash.slice(1).replace(/^\/+/,'').split('/');
     const guide = guides.find(g => g.id===id);
+    const book = page==='guides' && books.find(g => g.id===(id==='decor'?'furniture':id));
     const post = news.find(n => n.id===id);
     let title = names[page], body;
     switch(page) {
       case '': body = home(); break;
       case 'guides':
+        if (book) {
+          title = book.title;
+          body = crumb('guides') + window.IrlyReader.article(book,{escape,icon});
+          break;
+        }
         if (id==='tech') {
           title = 'Slimefun';
           body = '<div id="sf-manual"></div>';
@@ -474,7 +489,9 @@
     }
     if (page!=='guides') query = '';
     if (event) app.focus({preventScroll:true});
-    const selected = $('.rules details[open]');
+    if (book) window.IrlyReader.mount(book);
+    const selected = book && key && /^([1-9]|faq)$/.test(key) ? document.getElementById('chapter-'+key) : $('.rules details[open]');
+    if (selected && book) selected.focus({preventScroll:true});
     if (selected) selected.scrollIntoView({block:'start'});
     else window.scrollTo(0,0);
   }
