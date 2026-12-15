@@ -139,7 +139,11 @@
   }
 
   const featureArt = ['portal','town','lab'];
-  const guideURL = g => g.id==='tech' ? '#/slimefun' : '#/guides/'+g.id;
+  const comfort = {id:'comfort',icon:'gear',title:'Моды и шейдеры',
+    summary:'Как настроить плавную картинку, свет, воду и голосовой чат в Minecraft Java 26.2.',
+    steps:['Minecraft без лишних хлопот Fabric API Sodium Iris Complementary Reimagined Plasmo Voice FPS настройки шейдеры шейдеров микрофон графика лаунчер'],commands:[]};
+  const catalogGuides = [comfort,...guides];
+  const guideURL = g => g.id==='comfort' ? '#/comfort' : g.id==='tech' ? '#/slimefun' : '#/guides/'+g.id;
   const featured = g => `<a class="feature" href="${guideURL(g)}">
     <div class="feature-art ${featureArt[guides.indexOf(g)]}"></div>
     <span class="feature-icon">${icon(g.icon,23)}</span>
@@ -255,7 +259,7 @@
           </div>
         </aside>
       </div>
-      <div class="buttons"><a class="btn primary" href="#/guides/garden">${icon('compass')}Первые шаги в саду</a><a class="btn secondary" href="#/rules">Правила игры</a></div>
+      <div class="buttons"><a class="btn primary" href="#/guides/garden">${icon('compass')}Первые шаги в саду</a><a class="btn secondary" href="#/rules">Правила игры</a><a class="btn secondary" href="#/comfort">${icon('gear')}Моды и шейдеры</a></div>
       ${statusBlock()}`;
   }
 
@@ -265,7 +269,7 @@
         <strong>От первого верстака до автоматизации</strong>
         <span>Схемы станков, рецепты и все 9 дополнений ${icon('right')}</span></a>
       <label class="search">${icon('search',22)}<input type="search" autocomplete="off" placeholder="Например, приват или /shop" aria-label="Поиск по гайдам"></label>
-      <div class="catalog">${guides.map(g=>`<a class="guide" data-guide="${g.id}" href="${guideURL(g)}">
+      <div class="catalog">${catalogGuides.map(g=>`<a class="guide" data-guide="${g.id}" href="${guideURL(g)}">
         <span class="mark">${icon(g.icon,25)}</span><div><h2>${escape(g.title)}</h2><p>${escape(g.summary)}</p></div>${icon('next')}</a>`).join('')}
       </div><div class="no-results" role="status" hidden>Подходящих гайдов пока нет. Попробуй другое слово. <button class="text-link" id="clear-search">Сбросить поиск</button></div>`;
   }
@@ -274,7 +278,7 @@
     const normalize = s => s.toLowerCase().replaceAll('ё','е');
     const words = normalize(query.trim()).split(/\s+/);
     $$('[data-guide]').forEach((el,i) => {
-      const item = guides[i];
+      const item = catalogGuides[i];
       const body = normalize([item.title,item.summary,...item.steps,...item.commands.flatMap(c=>[c.cmd,c.note])].join(' '));
       el.hidden = words.some(word=>!body.includes(word));
     });
@@ -426,6 +430,10 @@
         break;
       case 'gallery': body = gallery(); break;
       case 'start': body = startPage(); break;
+      case 'comfort':
+        title = 'Моды и шейдеры для Minecraft 26.2';
+        body = crumb('guides') + '<article class="comfort" id="comfort"></article>';
+        break;
       case 'slimefun':
         title = 'Slimefun';
         body = '<div id="sf-manual"></div>';
@@ -447,10 +455,11 @@
     app.innerHTML = page ? `<div class="wrap page">${body}</div>` : body;
     document.title = page ? title + ' — Irlyandia' : 'Irlyandia — сервер выживания Minecraft Java';
     $$('[data-page]').forEach(link => {
-      if (link.dataset.page === (page==='appeal'?'support':page==='slimefun'?'guides':page)) link.setAttribute('aria-current','page');
+      if (link.dataset.page === (page==='appeal'?'support':['slimefun','comfort'].includes(page)?'guides':page)) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     });
     if ($('#garden-map')) dispose = window.mountGardenMap($('#garden-map'));
+    if (page==='comfort') window.mountComfort($('#comfort'),icon);
     if ($('#sf-manual')) window.mountSlimefun($('#sf-manual'),id,key,{icon,copy,escape,steps});
     if (page==='players') dispose = window.mountPlayers($('#module-root'),id,key);
     if (page==='account') dispose = window.mountAccount($('#module-root'), id);
