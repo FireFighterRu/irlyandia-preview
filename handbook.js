@@ -7,6 +7,7 @@
     jobs:['auction','Как продать добычу'], auction:['jobs','Как заработать Coins'], kits:['tech','Справочник Slimefun']
   };
   const more = {
+    'garden-three-homes':['jobs','Как заработать Coins на профессиях'],
     'garden-claims-trade':['home','Как создать приват'],
     'garden-ten-secrets':['garden','Первые шаги в Саду'],
     'auction-price-floor-20261212':['auction/3','Рассчитать цену своего лота'],
@@ -109,6 +110,89 @@
       <div class="article-end"><a href="#/guides" class="text-link">${icon('back',17)}Все гайды</a>
       ${link(recommendations[g.id],icon)}</div></article>`;
   }
+  const normalizeShop=s=>s.toLowerCase().replaceAll('ё','е').replace(/[_\s-]+/g,' ').trim();
+  function pricePanel({icon}) {
+    const rows=window.IRLY_HANDBOOK.shopPrices;
+    if(!rows?.length) return '';
+    if(window.customElements && !window.customElements.get('irly-shop-prices')) {
+      // The article is rendered via innerHTML. Bind only to this element on this page.
+      window.customElements.define('irly-shop-prices',class extends HTMLElement {
+        connectedCallback() {
+          if(this.ready) return;
+          this.ready=true;
+          const el=sel=>this.querySelector(sel);
+          const query=el('[type=search]'), count=el('[type=number]');
+          const prev=el('[data-prev]'), next=el('[data-next]');
+          const catalog=rows.map(row=>({row,key:normalizeShop(row[0]),name:normalizeShop(row[1])}));
+          const oak=catalog.findIndex(item=>item.row[0]==='OAK_LOG');
+          let matches=catalog, index=oak;
+          function show(){
+            const item=matches[index];
+            prev.disabled=next.disabled=matches.length<2;
+            el('[data-position]').textContent=item?(index+1)+' из '+matches.length:'0 из 0';
+            const result=el('output');
+            el('[data-name]').textContent=item?item.row[1]:'Нет совпадений';
+            el('[data-key]').textContent=item?item.row[0]:'Попробуй часть названия или ID';
+            const valid=/^(?:[1-9]|[1-5]\d|6[0-4])$/.test(count.value);
+            count.setAttribute('aria-invalid',String(!valid));
+            if(!valid || !item) {
+              result.textContent=valid?'':'Укажи целое число от 1 до 64.';
+              return;
+            }
+            const [, ,old,price,auction,back]=item.row, qty=Number(count.value);
+            result.innerHTML=`
+              <span class="ir-price-totals">
+                <span>Было за ${qty} шт.<b>${coins(old*qty)}</b></span>
+                <span>Стало за ${qty} шт.<b>${coins(price*qty)}</b></span>
+                <span>Экономия<b>${coins((old-price)*qty)}</b></span>
+              </span>
+              <span class="ir-price-unit">За штуку в Coins</span>
+              <span class="ir-price-rates"><span>/shop · ${coins(price)}</span><span>/ah · от ${coins(auction)}</span><span>/buyback · ${back===null?'не принимают':coins(back)}</span></span>
+              <span class="ir-price-unit">За ${qty} шт. в Coins</span>
+              <span class="ir-price-rates"><span>Минимум на аукционе · ${coins(auction*qty)}</span>${back===null?'':'<span>Скупка при доступном лимите · '+coins(back*qty)+'</span>'}</span>`;
+          }
+          function move(step){
+            if(matches.length<2) return;
+            index=(index+step+matches.length)%matches.length;
+            show();
+          }
+          query.addEventListener('input',()=>{
+            const q=normalizeShop(query.value), words=q.split(' ');
+            const rank=it=>it.key===q?0:it.name===q?1:it.name.startsWith(q)||it.key.startsWith(q)?2:3;
+            matches=q?catalog.filter(it=>words.every(w=>it.name.includes(w)||it.key.includes(w)))
+              .sort((a,b)=>rank(a)-rank(b)):catalog;
+            index=q?0:oak;
+            show();
+          });
+          query.addEventListener('keydown',e=>{
+            if(e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+            if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+              e.preventDefault();
+              move(e.key==='ArrowDown'?1:-1);
+            }
+          });
+          count.addEventListener('input',show);
+          prev.addEventListener('click',()=>move(-1));
+          next.addEventListener('click',()=>move(1));
+          show();
+        }
+      });
+    }
+    return `<irly-shop-prices role="group" aria-labelledby="ir-shop-title">
+      <h3 id="ir-shop-title">Сравни цены в Coins</h3>
+      <div class="ir-price-fields">
+        <label>Товар или ID<input type="search" autocapitalize="off" autocomplete="off" maxlength="80" placeholder="Дубовое бревно" aria-describedby="ir-shop-help"></label>
+        <label>Штук<input type="number" min="1" max="64" step="1" inputmode="numeric" value="16" required></label>
+      </div>
+      <small id="ir-shop-help">Листай совпадения кнопками или клавишами ↑ и ↓ в поиске. Для аукциона учитывай размер стопки в игре.</small>
+      <div class="ir-price-match">
+        <span aria-live="polite" aria-atomic="true"><strong data-name></strong><small data-key></small></span>
+        <div><button type="button" data-prev aria-label="Предыдущий товар">${icon('back',17)}</button>
+        <small data-position></small><button type="button" data-next aria-label="Следующий товар">${icon('right',17)}</button></div>
+      </div>
+      <output aria-live="polite" aria-atomic="true"></output>
+    </irly-shop-prices>`;
+  }
   function news(n,helpers){
     if (!Object.hasOwn(details,n.id)) return '';
     const {icon,escape}=helpers;
@@ -116,8 +200,9 @@
     return `<div class="book-news">
       ${paragraphs(lead,helpers)}
       <aside class="book-tip">${escape(n.paragraphs.at(-1))}</aside>
-      ${details[n.id].map(s=>`<h2>${escape(s.title)}</h2>${paragraphs(s.paragraphs,helpers)}`).join('')}
+      ${details[n.id].map((s,i)=>`<h2>${escape(s.title)}</h2>${paragraphs(s.paragraphs,helpers)}${n.id==='garden-three-homes' && !i ? pricePanel(helpers) : ''}`).join('')}
       <div class="book-more">${more[n.id]?link(more[n.id],icon):''}
+      ${n.id==='garden-three-homes'?'<a class="text-link" href="#/news/garden-atlas-trails">Тропы Атласа '+icon('right',17)+'</a><a class="text-link" href="#/news/lantern-playhouse">Игротека и искры '+icon('right',17)+'</a>':''}
       ${n.id==='plasmo-voice-fabric-262'?external('1581273025041408020/1581625007614988380','Файл .mrpack в Discord',icon):''}</div></div>`;
   }
   window.IrlyReader={article,news,mount,minimum};

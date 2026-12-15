@@ -43,6 +43,38 @@
 .book-check input { accent-color:var(--accent); width:18px; height:18px; margin:0 }
 .book-calc output { display:block; color:var(--accent); font-size:clamp(19px,2vw,24px); font-weight:650; margin:18px 0 5px; font-variant-numeric:tabular-nums }
 .book-calc small { color:var(--muted); font-size:14px }
+.book-news irly-shop-prices {
+  display:block; min-width:0; margin:24px 0; padding:clamp(14px,3vw,24px);
+  border:1px solid #315655; border-radius:17px; color:#d5e0e1;
+  background:linear-gradient(125deg,#11343555,transparent 58%),var(--panel);
+  font-size:15px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+irly-shop-prices h3 { margin:0 0 16px; font-size:21px }
+.ir-price-fields { display:grid; grid-template-columns:minmax(0,1fr) 88px; gap:12px }
+.ir-price-fields input { display:block; width:100%; min-width:0; height:46px; margin-top:5px; padding:0 12px; border:1px solid #3c6262; background:var(--bg); border-radius:9px; font-size:16px }
+.ir-price-fields input[aria-invalid=true] { border-color:#ffa77f }
+irly-shop-prices small { display:block; font-size:13px; color:var(--muted) }
+irly-shop-prices > small { margin-top:7px }
+.ir-price-match,.ir-price-match div,.ir-price-rates { display:flex; align-items:center; gap:10px }
+.ir-price-match { justify-content:space-between; margin:18px 0 14px; flex-wrap:wrap }
+.ir-price-match strong { font-size:18px; color:#f1faf9; line-height:1.35 }
+.ir-price-match div { flex-wrap:wrap }
+.ir-price-match button { display:grid; place-items:center; width:44px; height:44px; background:#123634; color:var(--accent); border:1px solid #315655; border-radius:10px }
+.ir-price-match button:hover:enabled { background:#20524b }
+.ir-price-match button:disabled { opacity:.4; cursor:default }
+irly-shop-prices output { display:block; color:#ffc69b }
+.ir-price-totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:16px 0; gap:10px; border-block:1px solid var(--line); font-size:14px; color:var(--muted) }
+.ir-price-totals b { display:block; color:#f1faf9; font-size:clamp(18px,2.4vw,25px); line-height:1.35 }
+.ir-price-totals span:last-child b { color:var(--accent) }
+.ir-price-unit { display:block; color:var(--muted); font-size:13px; margin:14px 0 4px }
+.ir-price-rates { flex-wrap:wrap; gap:6px 20px; color:#ddeded }
+@media(max-width:600px) {
+  .ir-price-totals { grid-template-columns:minmax(0,1fr) }
+  .ir-price-totals span { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px }
+  .ir-price-match div { justify-content:space-between; width:100% }
+  .ir-price-fields { grid-template-columns:minmax(0,1fr) 72px; gap:8px }
+  .ir-price-fields input { padding:0 8px }
+}
 @media(max-width:1060px) { .catalog .book-card { grid-column:span 3 } }
 @media(max-width:940px) {
   .book-heading { grid-template-columns:1.1fr 1fr; gap:22px; margin-bottom:28px }
