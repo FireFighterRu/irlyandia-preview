@@ -52,15 +52,15 @@
             ${appeal ? `<label class="sup-field">Дата события
               <input type="date" name="when" required max="${today}">
             </label>` : ''}
-            <label class="sup-field"><span>Игровой ник <small id="sup-optional">${appeal ? '' : 'по желанию'}</small></span>
-              <input name="nick" placeholder="Твой ник в игре" autocapitalize="off" spellcheck="false" ${appeal ? 'required' : ''}>
+            <label class="sup-field"><span>Игровой ник <small>обязательно</small></span>
+              <input name="nick" placeholder="Твой ник в игре" autocapitalize="off" spellcheck="false" required>
             </label>
             <label class="sup-field ${appeal ? '' : 'sup-wide'}">Как получить ответ
               <select name="reply" required>
                 ${appeal ? '<option value="">Выбери способ связи</option>' : ''}
                 ${options(replies)}
               </select>
-              <small id="sup-mail" hidden>Укажи почту позже при отправке. Здесь адрес не нужен.</small>
+              <small id="sup-mail" hidden>Почту можно добавить при отправке. Здесь адрес не нужен.</small>
             </label>
             <label class="sup-field sup-wide">${appeal ? 'Почему ты не согласен с решением?' : 'Описание'}
               <textarea name="details" rows="5" spellcheck="false" required aria-describedby="sup-advice"
@@ -86,20 +86,23 @@
           </label>
         </form>
         <aside class="sup-aside">
+          <div class="sup-box">
+            <h2>Как отправить сейчас</h2>
+            <p>Скопируй черновик и <a href="https://docs.google.com/forms/d/e/1FAIpQLSd4Ga6BDUTSoMF0nVEV74rZHEbRyPgtMNH1Y6dY0dfOsemIPg/viewform" target="_blank" rel="noopener noreferrer" aria-label="Открыть форму Google в новой вкладке">открой форму Google</a>. Выбери тему и заполни обязательное поле «Ваш игровой ник». Вставь текст и нажми «Отправить» в форме.</p>
+            <p>Команда может видеть текст обычного обращения, игровой ник и контакт в Discord. Контакт указывай по желанию.</p>
+            <p>Если жалуешься на сотрудника, в самой форме выбери «Жалоба на команду — только владельцу».</p>
+          </div>
           ${discordLink ? `<div class="sup-box">
             <h2>Помощь в Discord</h2>
-            <p>Скопируй черновик. В канале «создать-обращение» введи <strong>/жалоба</strong> и выбери тему. Вставь текст только в закрытый канал, который откроет Искорка.</p>
-            <p>Жалобу на команду адресуй только владельцу.</p>
+            <p>Открой <a href="https://discord.com/channels/1581271772723019880/1581273113478430740/1581290801013723137" target="_blank" rel="noopener noreferrer">«🎫・создать-обращение»</a> и следуй подсказке Искорки. Канал доступен гостям. Привязывать персонажа не нужно.</p>
+            <p>Игровой ник обязателен. Не публикуй подробности в общем чате. Основатели видят все закрытые каналы Discord.</p>
             ${discordLink}
           </div>` : ''}
           <div class="sup-box">
-            <h2>${appeal ? 'Кто пересмотрит решение' : 'Как передать обращение'}</h2>
+            <h2>${appeal ? 'Кто пересмотрит решение' : 'Как обжаловать наказание'}</h2>
             <p>${appeal ?
               'Решение принимает владелец или уполномоченный администратор, который не назначал наказание.' :
-              'В игровом чате нажми «Открыть форму» и вставь текст. Кнопка появляется каждые 20 минут после входа.'}</p>
-            <p>${appeal ?
-              'Обжалование можно подготовить даже во время бана. Приём обращений на сайте пока не подключён.' :
-              'Жалобы на действия администрации рассматривает владелец. Для пересмотра наказания подготовь <a href="#/appeal">обжалование</a>.'}</p>
+              'Подготовь <a href="#/appeal">обжалование</a>. Это можно сделать даже во время бана.'}</p>
           </div>
           ${appeal ? `<div class="sup-box">
             <h2>Сроки рассмотрения</h2>
@@ -125,9 +128,6 @@
     const names = new Set();
 
     function update() {
-      const inGame = reply.value === 'В игре по нику';
-      nick.required = appeal || inGame;
-      find('#sup-optional').hidden = nick.required;
       find('#sup-mail').hidden = reply.value !== 'По электронной почте';
       find('#sup-advice').textContent = topics.get(topic.value) ||
         (appeal ? 'Укажи примерное время и место события. Не включай личные данные.' :
@@ -192,8 +192,8 @@
       const text = details.value.trim();
       if (!topic.value) return invalid(topic, appeal ? 'Выбери вид наказания.' : 'Выбери тему обращения.');
       if (when && (!when.value || !when.validity.valid)) return invalid(when, 'Укажи дату события не позднее сегодняшнего дня.');
-      if (!nickname && nick.required) return invalid(nick, 'Укажи игровой ник.');
-      if (nickname && !/^[a-zA-Z0-9_]{1,16}$/.test(nickname)) {
+      if (!nickname) return invalid(nick, 'Укажи игровой ник.');
+      if (!/^[a-zA-Z0-9_]{1,16}$/.test(nickname)) {
         return invalid(nick, 'Нужен игровой ник до 16 символов. Используй латиницу, цифры и подчёркивание.');
       }
       if (!reply.value) return invalid(reply, 'Выбери способ получения ответа.');
@@ -206,7 +206,7 @@
         appeal ? 'Irlyandia — Обжалование' : 'Irlyandia — Обратная связь',
         `${topicLabel} — ${topic.value}`,
         ...(when ? [`Дата события — ${when.value.split('-').reverse().join('.')}`] : []),
-        ...(nickname ? [`Игровой ник — ${nickname}`] : []),
+        `Игровой ник — ${nickname}`,
         `Способ ответа — ${reply.value}`,
         '', text,
         ...(names.size ? ['', 'Доказательства (файлы отдельно)', ...Array.from(names, n => `• ${n}`)] : []),
